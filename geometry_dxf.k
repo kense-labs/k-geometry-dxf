@@ -1,7 +1,7 @@
 namespace geometry_dxf;
 
 import std;
-import .internal.core;
+import .internal.geometry_dxf_core;
 
 struct DxfSummary {
     ok:             bool = false,
@@ -20,15 +20,15 @@ fn dxf_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn read_entities(doc: const u8[:]) -> DxfSummary {
-    if core::find_dxf(doc, 0, "ENTITIES") < 0 {
+    if geometry_dxf_core::find_dxf(doc, 0, "ENTITIES") < 0 {
         return DxfSummary { ok: false, rc: 1, .. };
     }
-    if core::find_dxf(doc, 0, "EOF") < 0 {
+    if geometry_dxf_core::find_dxf(doc, 0, "EOF") < 0 {
         return DxfSummary { ok: false, rc: 2, .. };
     }
-    let lines = core::count_occ(doc, "LINE");
-    let circles = core::count_occ(doc, "CIRCLE");
-    let arcs = core::count_occ(doc, "ARC");
+    let lines = geometry_dxf_core::count_occ(doc, "LINE");
+    let circles = geometry_dxf_core::count_occ(doc, "CIRCLE");
+    let arcs = geometry_dxf_core::count_occ(doc, "ARC");
     let total = lines + circles + arcs;
     if total == 0 {
         return DxfSummary { ok: false, rc: 3, .. };

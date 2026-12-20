@@ -1,4 +1,4 @@
-namespace core;
+namespace geometry_dxf_core;
 
 import std;
 

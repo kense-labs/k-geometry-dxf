@@ -2,7 +2,7 @@
   "scope": "AutoCAD DXF 工程图实体解析，校验 ENTITIES 段与 EOF 终止符，统计 LINE/CIRCLE/ARC 实体数量并拒绝无终止符输入。",
   "domain": "含多类实体、空段与缺失 ENTITIES/EOF 共 16 组 DXF 解析验证。",
   "mutant": [
-    "    if core::find_dxf(doc, 0, \"EOF\") < 0 {",
+    "    if geometry_dxf_core::find_dxf(doc, 0, \"EOF\") < 0 {",
     "    if false {"
   ]
 }
