@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `ee77435bd4ce9fcf7e3fb1d0ecdacd262003d425`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a422552583729bc1f191bb6f009ab522b9055ffa`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为AutoCAD DXF 工程图实体解析，校验 ENTITIES 段与 EOF 终止符，统计 LINE/CIRCLE/ARC 实体数量并拒绝无终止符输入。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 9 个，为假的有 7 个。
 - 输入边界为含多类实体、空段与缺失 ENTITIES/EOF 共 16 组 DXF 解析验证。
