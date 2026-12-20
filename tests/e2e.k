@@ -9,5 +9,13 @@ fn main() {
     let bad = geometry_dxf::read_entities("0\nSECTION\n2\nENTITIES\n0\nLINE\n");
     assert(!bad.ok && bad.rc == 2);
     assert(geometry_dxf::dxf_diagnostic(bad.rc) == "missing_eof_marker");
+
+    let b1 = geometry_dxf::read_entities("0\nEOF\n");
+    assert(!b1.ok && b1.rc == 1);
+    let b3 = geometry_dxf::read_entities("0\nSECTION\n2\nENTITIES\n0\nEOF\n");
+    assert(!b3.ok && b3.rc == 3);
+    assert(geometry_dxf::dxf_diagnostic(0) == "ok");
+    assert(geometry_dxf::dxf_diagnostic(1) == "missing_entities_section");
+    assert(geometry_dxf::dxf_diagnostic(3) == "no_dxf_entities_found");
     print("E2E OK");
 }
