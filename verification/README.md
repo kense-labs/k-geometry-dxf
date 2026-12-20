@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `e31709738945e0acf62c1c8a0af1a4ca938b312a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `ee77435bd4ce9fcf7e3fb1d0ecdacd262003d425`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为AutoCAD DXF 工程图实体解析，校验 ENTITIES 段与 EOF 终止符，统计 LINE/CIRCLE/ARC 实体数量并拒绝无终止符输入。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 9 个，为假的有 7 个。
 - 输入边界为含多类实体、空段与缺失 ENTITIES/EOF 共 16 组 DXF 解析验证。
-- 契约文件 SHA-256 为 `bc4b3a6bbf2c690df5a0b495957841f6345c354e0f0e867a8975c7e5f18dd2c7`。
+- 契约文件 SHA-256 为 `7095d6336391e82f0a4b927861976e3fe51e1b9a97968cce2e57ed01da0ded97`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::find_dxf(doc, 0, "EOF") < 0 {` 改为 `    if false {` 后，第 6 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if geometry_dxf_core::find_dxf(doc, 0, "EOF") < 0 {` 改为 `    if false {` 后，第 6 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

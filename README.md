@@ -1,6 +1,6 @@
 # k-geometry-dxf
 
-K1834 · 工程图交换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1834 · 工程图交换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 AutoCAD DXF 工程图实体解析，校验 ENTITIES 段与 EOF 终止符，统计 LINE/CIRCLE/ARC 实体数量并拒绝无终止符输入。
 
@@ -11,7 +11,7 @@ AutoCAD DXF 工程图实体解析，校验 ENTITIES 段与 EOF 终止符，统�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geometry_dxf;`：
 
 ```sh
-k add kense-labs/k-geometry-dxf --version "^0.1.0"
+k add kense-labs/k-geometry-dxf --version "^0.1.1"
 k lock
 k audit
 ```
