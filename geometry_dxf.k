@@ -12,14 +12,14 @@ struct DxfSummary {
     total_entities: i64  = 0,
 }
 
-fn dxf_diagnostic(rc: i64) -> const u8[:] {
+inline fn dxf_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_entities_section"; }
     if rc == 2 { return "missing_eof_marker"; }
     return "no_dxf_entities_found";
 }
 
-fn read_entities(doc: const u8[:]) -> DxfSummary {
+inline fn read_entities(doc: const u8[:]) -> DxfSummary {
     if geometry_dxf_core::find_dxf(doc, 0, "ENTITIES") < 0 {
         return DxfSummary { ok: false, rc: 1, .. };
     }
